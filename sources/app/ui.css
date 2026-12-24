@@ -1,0 +1,206 @@
+.stroki {
+  --stk-accent: #96f8ca;
+  --stk-edge: clamp(16px, 4cqw, 50px);
+  container-type: inline-size;
+  color: #f5fffb;
+  background: radial-gradient(ellipse at 0% 14%, #1b3935 0%, transparent 64%), #101516;
+  width: 100%;
+  height: calc(100vh - 170px);
+  min-height: 280px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--encore-body-font-stack, "Segoe UI", sans-serif);
+  isolation: isolate;
+}
+.stroki *, .stroki { box-sizing: border-box }
+.stroki button, .stroki .stk-button {
+  color: inherit; font: inherit; background: transparent; cursor: pointer;
+  border: 0; margin: 0; padding: 0; text-decoration: none; box-shadow: none;
+}
+.stroki button:focus-visible, .stroki a:focus-visible { outline: 2px solid var(--stk-accent); outline-offset: -2px }
+.stroki .stk-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 14px; font-weight: 650; line-height: 1.2; min-height: 38px; padding: 9px 16px;
+  border-radius: 24px; background: #ffffff0e; border: 1px solid #ffffff1c; white-space: nowrap;
+}
+.stroki .stk-button:hover { background: #ffffff1c; color: #fff }
+.stroki .stk-primary { background: var(--stk-accent); color: #082419; border-color: transparent }
+.stroki .stk-primary:hover { background: #b4ffdb; color: #061e12 }
+.stroki .stk-head, .stroki .stk-foot {
+  display: flex; flex: none; align-items: center; gap: 12px; padding: 20px var(--stk-edge);
+  border-bottom: 1px solid #ffffff16;
+}
+.stroki .stk-art {
+  position: relative; display: grid; flex: none; place-items: center; width: 58px; height: 58px;
+  border-radius: 8px; box-shadow: 0 5px 18px #0003; overflow: hidden;
+  background: linear-gradient(135deg,#a4ffca,#48aaa5); color: #102523;
+}
+.stroki .stk-art svg { width: 56%; height: 56% }
+.stroki .stk-art img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+.stroki .stk-info { min-width: 0; flex: 1; line-height: 1.35; display: grid; gap: 3px }
+.stroki .stk-info strong, .stroki .stk-info span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
+.stroki .stk-info strong { font-size: clamp(17px, 2.6cqw, 24px); font-weight: 750; letter-spacing: -.02em }
+.stroki .stk-info span { color: #bbcecb; font-size: 15px }
+.stroki .stk-body, .stroki .stk-viewport { position: relative; flex: 1; min-height: 0; width: 100%; height: 100% }
+.stroki .stk-center {
+  margin: auto; padding: 18px; height: 100%; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 13px; overflow: auto;
+}
+.stroki .stk-center svg:not(button svg) { color: var(--stk-accent); width: 40px; height: 40px; flex: none }
+.stroki .stk-center strong { font-size: clamp(20px,4cqw,32px); font-weight: 750 }
+.stroki .stk-center p { font-size: 16px; max-width: 420px; color: #bdcdca; margin: 0; line-height: 1.45 }
+.stroki .stk-plain, .stroki .stk-lyrics {
+  height: 100%; overflow: auto; scrollbar-width: thin; scrollbar-color: #ffffff21 transparent;
+  overscroll-behavior: contain; position: relative; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-size: clamp(23px, 4.25cqw, 44px); line-height: 1.28; font-weight: 750;
+  mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+}
+.stroki .stk-plain { padding: 46px var(--stk-edge); line-height: 1.6; user-select: text; font-size: clamp(21px, 3.4cqw, 34px); mask-image: none }
+.stroki .stk-lyrics::before, .stroki .stk-lyrics::after { content:""; display:block; height: 50% }
+.stroki .stk-line {
+  display: grid; width: 100%; grid-template-columns: 58px minmax(0,1fr); align-items: baseline;
+  text-align: left; padding: .32em var(--stk-edge); color: #afc0bc; white-space: pre-wrap;
+  letter-spacing: -.026em; transition: color .22s; background: transparent;
+}
+.stroki .stk-line > span[dir] { text-align: start; overflow-wrap: anywhere }
+.stroki .stk-time { color: #8fa5a1; font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 550; letter-spacing: 0 }
+.stroki .stk-past { color: #829894 }
+.stroki .stk-line:hover { color: #fff }
+.stroki .stk-current, .stroki .stk-current .stk-time { color: var(--stk-accent) }
+.stroki .stk-current .stk-time { font-weight: 750 }
+.stroki .stk-follow { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); box-shadow: 0 5px 24px #0006 }
+.stroki .stk-foot {
+  border-top: 1px solid #ffffff16; border-bottom: 0; justify-content: space-between;
+  font-size: 14px; font-weight: 550; color: #c0d1cd; padding-block: 13px; flex-wrap: wrap; min-height: 62px;
+}
+.stroki .stk-source, .stroki .stk-offset { display: flex; gap: 9px; align-items: center }
+.stroki .stk-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor }
+.stroki .stk-on { background: var(--stk-accent); box-shadow: 0 0 10px #96f8ca45 }
+.stroki .stk-source > span:not(.stk-dot) { color: #a1b4b0; font-weight: 400 }
+.stroki .stk-retry { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50% }
+.stroki .stk-retry svg { width: 16px }
+.stroki .stk-switch { color: var(--stk-accent); text-decoration: underline; text-underline-offset: 3px }
+.stroki .stk-offset { gap: 5px }
+.stroki .stk-offset > span { margin-right: 8px }
+.stroki .stk-offset button { width: 33px; height: 33px; border-radius: 50%; background: #ffffff10; font-size: 20px; line-height: 1 }
+.stroki .stk-offset .stk-value { border-radius: 16px; font-size: 14px; min-width: 65px; font-variant-numeric: tabular-nums; background: none }
+.stroki .stk-offset button:hover, .stroki .stk-retry:hover { background: #ffffff1e }
+@container (max-width: 605px) {
+  .stroki .stk-edit span, .stroki .stk-offset > span { display: none }
+  .stroki .stk-head { gap: 8px; padding-block: 14px }
+  .stroki .stk-art { width: 44px; height: 44px }
+  .stroki .stk-button { padding-inline: 11px; font-size: 13px }
+  .stroki .stk-edit { width: 38px; padding: 0 }
+  .stroki .stk-line { grid-template-columns: 43px minmax(0,1fr); padding-block: .42em }
+  .stroki .stk-time { font-size: 12px }
+  .stroki .stk-foot { font-size: 13px; gap: 6px }
+}
+@container (max-width: 385px) {
+  .stroki .stk-art { display: none }
+  .stroki .stk-head, .stroki .stk-foot { padding-inline: 10px }
+  .stroki .stk-source { gap: 5px }
+}
+@media (prefers-reduced-motion: reduce) { .stroki .stk-line { transition: none } }
+
+.stroki .stk-guess { background: #ffd89f } .stroki .stk-estimate {color: #ffd89f}
+
+.stk-line.stk-unmatched {cursor:default;opacity:.78;pointer-events:none;} .stk-line.stk-unmatched .stk-time {opacity:.6;}
+
+.stk-line.stk-estimated .stk-time{opacity:.7;}
+
+.stroki .stk-auto-plain {scroll-behavior:auto;overflow-anchor:none;}
+.stroki .stk-plain-row {min-height:1.6em;}
+.stroki .stk-plain-tail {height:27%;pointer-events:none;}
+
+.stroki .stk-plain-lead {height:0;pointer-events:none;}
+.stroki .stk-plain-content {will-change:transform;}
+
+/* Provider preference belongs to each track. */
+.stroki .stk-pick-wrap { flex: none; padding: 10px var(--stk-edge) 8px; border-bottom: 1px solid #ffffff10 }
+.stroki .stk-picker { display:flex; flex-wrap:wrap; gap:4px; align-items:center }
+.stroki .stk-option {
+  font-size:14px; line-height:1.25; padding:8px 14px; font-weight:650; border-radius:20px;
+  color:#c3d6d1; letter-spacing:0; white-space:nowrap;
+}
+.stroki .stk-option:hover:enabled { background:#ffffff12; color:white }
+.stroki .stk-option[aria-pressed=true], .stroki .stk-option[aria-pressed=true]:hover:enabled {
+  background:var(--stk-accent); color:#102820;
+}
+.stroki .stk-option:disabled { opacity:.48; cursor:default }
+.stroki .stk-missing { color:#ffd89f; font-size:13px; margin:7px 0 1px }
+.stroki .stk-section {
+  color:var(--stk-accent); font-size:clamp(15px,2.2cqw,20px); font-weight:650;
+  letter-spacing:0; line-height:1.35; padding-block:.45em;
+}
+.stroki .stk-gap { height: .85em }
+.stroki .stk-lyrics .stk-section { padding-inline:calc(var(--stk-edge) + 58px) var(--stk-edge) }
+.stroki .stk-info { grid-template-columns:minmax(0,1fr) }
+.stroki .stk-source { min-width:0; flex-wrap:wrap }
+@container (max-width: 680px) {
+  .stroki .stk-head .stk-sync span, .stroki .stk-head .stk-edit span { display:none }
+  .stroki .stk-head .stk-sync, .stroki .stk-head .stk-edit { width:38px; padding:0; flex:none }
+  .stroki .stk-option { font-size:13px; padding:7px 10px }
+}
+@container (max-width: 605px) {
+  .stroki .stk-lyrics .stk-section { padding-inline-start:calc(var(--stk-edge) + 43px) }
+}
+@container (max-width: 455px) {
+  .stroki .stk-art { display:none }
+  .stroki .stk-picker { gap:1px; justify-content:space-between }
+  .stroki .stk-pick-wrap { padding:7px 8px }
+  .stroki .stk-option { font-size:12px; padding:7px 6px }
+}
+
+.stroki .stk-option.stk-unavailable:not([aria-pressed=true]):not(:hover) { color:#aaa; text-decoration:underline dotted; text-underline-offset:4px }
+.stroki .stk-issue { margin-top:8px; color:#ddd; font-size:13px; line-height:1.45 }
+.stroki .stk-issue button { display:inline-block; background:none; border:0; cursor:pointer; color:#9ee9bc; font:inherit; padding:5px 0; margin-right:14px }
+.stroki .stk-issue button:hover { text-decoration:underline }
+
+.stroki .stk-head .stk-panel-btn {
+  flex:none; width:38px; padding:0; background:transparent; border:0; color:#c3d6d1;
+}
+.stroki .stk-head .stk-panel-btn:hover { background:#ffffff16; color:var(--stk-accent) }
+.stroki .stk-panel-btn svg { width:21px; height:21px }
+.Root__top-container > .stroki-side {
+  position:relative; grid-area:right-sidebar; z-index:var(--left-sidebar-grid-area-z-index,4);
+  align-self:stretch; min-height:0; min-width:clamp(300px,28vw,380px);
+  border-radius:8px; overflow:hidden; isolation:isolate;
+}
+.stroki-side > .stroki { position:absolute; inset:0; min-height:0; height:100% }
+.Root__top-container:has(> .stroki-side:not(.stroki-compact)) > .Root__right-sidebar { visibility:hidden; pointer-events:none }
+.Root__top-container:has(> .stroki-side) > .Root__main-view { grid-area:main-view }
+.stroki-side .stk-head { gap:4px; padding:12px }
+.stroki-side .stk-info { margin-right:3px }
+.stroki-side .stk-info strong { font-size:16px }
+.stroki-side .stk-info span { font-size:13px }
+.stroki-side .stk-foot { flex-wrap:wrap; padding:10px 12px }
+.stroki-side .stk-offset { margin-left:auto }
+.stroki-side .stk-lyrics, .stroki-side .stk-plain { font-size:clamp(19px,5.4cqw,26px) }
+@container (max-width: 360px) {
+  .stroki .stk-head .stk-button { width:32px; min-height:32px; padding:0 }
+}
+
+/* Both grid items share the sidebar column. Reserve a gap between them. */
+.Root__top-container > .stroki-side.stroki-compact {
+  align-self:end; height:44%; z-index:var(--above-everything-except-now-playing-bar-z-index,5);
+}
+.Root__top-container:has(> .stroki-compact) > .Root__right-sidebar {
+  align-self:start; height:calc(56% - var(--panel-gap,8px)); overflow:hidden;
+}
+:is([data-right-sidebar-hidden=true] .Root__top-container, .Root__top-container[data-right-sidebar-hidden=true],
+    .Root__top-container:not(:has(> .Root__right-sidebar))):has(> .stroki-compact) > .Root__main-view {
+  grid-area:main-view/main-view/main-view/right-sidebar;
+}
+:is([data-right-sidebar-hidden=true] .Root__top-container, .Root__top-container[data-right-sidebar-hidden=true],
+    .Root__top-container:not(:has(> .Root__right-sidebar))) > .stroki-compact {
+  position:absolute; grid-area:main-view/main-view/main-view/right-sidebar; right:0; bottom:0;
+  width:clamp(300px,28vw,380px); box-shadow:0 4px 24px #0007;
+}
+.stroki-compact .stk-head { padding:7px 10px }
+.stroki-compact .stk-pick-wrap, .stroki-compact .stk-foot { display:none }
+.stroki-compact .stk-line { padding-block:.28em }
+.stroki-compact .stk-plain { padding-block:18px }
+.stroki-compact .stk-lyrics, .stroki-compact .stk-plain { font-size:clamp(17px,4.8cqw,22px) }
+.stroki-side .stk-head .stk-panel-btn { width:32px; min-height:32px }
+.stroki-side .stk-head .stk-panel-btn svg { width:19px; height:19px }

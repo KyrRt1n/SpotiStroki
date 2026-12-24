@@ -1,0 +1,14 @@
+{
+  "name": "spotistroki",
+  "version": "1.5.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "npm run build && node --test tests/provider.test.cjs tests/selection.test.cjs && node tests/test-picker.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

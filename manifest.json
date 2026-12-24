@@ -1,0 +1,11 @@
+{
+  "name": "SpotiStroki",
+  "description": "Тексты песен из LRCLIB и NetEase с подсветкой строк, редактором LRC и компактной правой панелью.",
+  "preview": "preview.png",
+  "readme": "README.md",
+  "tags": [
+    "lyrics",
+    "lrc",
+    "karaoke"
+  ]
+}

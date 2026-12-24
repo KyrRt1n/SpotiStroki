@@ -1,0 +1,87 @@
+.stroki-editor {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: min(100%, 800px);
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 18px clamp(14px, 4%, 36px) 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f4f9f8;
+  line-height: 1.45;
+}
+
+.stroki-editor label,
+.stroki-editor > strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stroki-editor p {
+  margin: 0;
+  font-size: 15px;
+  color: #abbab8;
+}
+
+.stroki-editor textarea,
+.stroki-editor .stk-editor-preview {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-height: 130px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #ffffff26;
+  border-radius: 14px;
+  background: #ffffff08;
+  color: inherit;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.stroki-editor textarea {
+  resize: none;
+  user-select: text;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.65;
+  cursor: text;
+}
+
+.stroki-editor textarea:focus {
+  outline: 2px solid var(--stk-accent);
+  outline-offset: -1px;
+}
+
+.stroki-editor .stk-editor-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: 8px;
+  min-height: 168px;
+}
+
+.stroki-editor .stk-editor-preview small,
+.stroki-editor .stk-editor-preview time {
+  color: var(--stk-accent);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stroki-editor .stk-editor-preview strong {
+  font-size: clamp(20px, 2.4vw, 32px);
+  line-height: 1.22;
+}
+
+.stroki-editor .stk-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stroki-editor .stk-editor-error { color: #ffb6a9; }
+.stroki-editor .stk-button:disabled { opacity: .45; cursor: default; }
